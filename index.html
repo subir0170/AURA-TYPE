@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AURA TYPE // ULTRA</title>
+
+  <!-- Google Fonts: Syne (Display), Space Grotesk (UI), JetBrains Mono (Words & Keys) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================
+       1. THEME SYSTEM (6 LIVE-SWITCHABLE GEN Z CYBER THEMES)
+       ========================================================= */
+    :root {
+      --bg-base: #06060c;
+      --accent-1: #ccff00;       /* Primary Neon */
+      --accent-2: #8b5cf6;       /* Secondary Neon */
+      --accent-danger: #ff1e56;  /* Danger / Typo */
+      --glow-1: rgba(204, 255, 0, 0.45);
+      --glow-2: rgba(139, 92, 246, 0.4);
+      --glass-bg: rgba(12, 13, 24, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --key-bg: rgba(20, 22, 38, 0.85);
+      --key-border: rgba(255, 255, 255, 0.14);
+    }
+
+    [data-theme="hyper-pink"] {
+      --accent-1: #ff2a85;
+      --accent-2: #00f0ff;
+      --glow-1: rgba(255, 42, 133, 0.5);
+      --glow-2: rgba(0, 240, 255, 0.4);
+    }
+
+    [data-theme="vapor-sunset"] {
+      --accent-1: #ff5e3a;
+      --accent-2: #ffd000;
+      --glow-1: rgba(255, 94, 58, 0.5);
+      --glow-2: rgba(255, 208, 0, 0.4);
+    }
+
+    [data-theme="matrix-ghost"] {
+      --accent-1: #00ff88;
+      --accent-2: #10b981;
+      --glow-1: rgba(0, 255, 136, 0.45);
+      --glow-2: rgba(16, 185, 129, 0.4);
+    }
+
+    [data-theme="arctic-frost"] {
+      --accent-1: #38bdf8;
+      --accent-2: #e0f2fe;
+      --glow-1: rgba(56, 189, 248, 0.5);
+      --glow-2: rgba(224, 242, 254, 0.35);
+    }
+
+    [data-theme="crimson-overdrive"] {
+      --accent-1: #ff1e42;
+      --accent-2: #ff7b00;
+      --glow-1: rgba(255, 30, 66, 0.52);
+      --glow-2: rgba(255, 123, 0, 0.42);
+    }
+
+    /* =========================================================
+       2. GLOBAL 100dvh LOCKED LAYOUT & TYPOGRAPHY
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: #f8fafc;
+      font-family: 'Space Grotesk', sans-serif;
+      touch-action: manipulation;
+    }
+
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* 3-Zone App Shell */
+    #appShell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* =========================================================
+       3. GLASSMORPHISM, NEON BUTTONS & ANIMATIONS
+       ========================================================= */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .neon-text {
+      color: var(--accent-1);
+      text-shadow: 0 0 16px var(--glow-1), 0 0 32px var(--glow-1);
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #06060c;
+      font-weight: 800;
+      box-shadow: 0 0 24px var(--glow-1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+
+    .neon-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 34px var(--glow-1), 0 0 14px rgba(255, 255, 255, 0.5);
+    }
+
+    .neon-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .pill-btn.active {
+      border-color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-1);
+      box-shadow: 0 0 14px var(--glow-1);
+    }
+
+    .hud-icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .hud-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--accent-1);
+    }
+
+    .hud-icon-btn.active-toggle {
+      color: var(--accent-1);
+      border-color: var(--accent-1);
+      box-shadow: 0 0 10px var(--glow-1);
+    }
+
+    /* Title Shimmer & Glitch */
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-title { animation: titleFloat 3.2s ease-in-out infinite; }
+
+    @keyframes glitchFlash {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    #fxFlash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+    }
+
+    #fxFlash.flash-danger {
+      box-shadow: inset 0 0 80px 16px rgba(255, 30, 86, 0.65);
+      animation: glitchFlash 0.28s ease-out;
+    }
+
+    #fxFlash.flash-emp {
+      background: radial-gradient(circle at center, rgba(255,255,255,0.45), var(--glow-1), transparent 75%);
+      animation: glitchFlash 0.5s ease-out;
+    }
+
+    /* =========================================================
+       4. TACTILE CYBER-RGB ON-SCREEN QWERTY KEYBOARD DOCK
+       ========================================================= */
+    #keyboardDock {
+      width: 100%;
+      flex-shrink: 0;
+      z-index: 20;
+      padding: clamp(4px, 1vh, 10px) clamp(4px, 1.5vw, 14px) max(clamp(6px, 1.2vh, 12px), env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(6, 6, 12, 0.78) 0%, rgba(10, 11, 22, 0.96) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #keyboardDock.kb-hidden {
+      display: none;
+    }
+
+    .kb-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.75vh, 7px);
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: clamp(3px, 0.7vw, 6px);
+      width: 100%;
+    }
+
+    .kb-key {
+      position: relative;
+      flex: 1;
+      max-width: 68px;
+      height: clamp(34px, 5.4dvh, 48px);
+      border-radius: clamp(7px, 1.1vw, 11px);
+      background: var(--key-bg);
+      border: 1px solid var(--key-border);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.65);
+      color: #f1f5f9;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: clamp(13px, 2.2vw, 17px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.06s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease, color 0.1s ease;
+      overflow: hidden;
+    }
+
+    .kb-key:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(34, 38, 62, 0.9);
+    }
+
+    /* Key Pressed (Mouse / Touch / Physical Sync) */
+    .kb-key.pressed {
+      transform: translateY(2px) scale(0.95);
+      background: var(--accent-1) !important;
+      color: #06060c !important;
+      border-color: #ffffff !important;
+      border-bottom-width: 1px;
+      box-shadow: 0 0 18px var(--glow-1), 0 0 6px #ffffff !important;
+    }
+
+    /* Key Error Flash */
+    .kb-key.key-error {
+      background: var(--accent-danger) !important;
+      color: #ffffff !important;
+      border-color: #ff99b3 !important;
+      box-shadow: 0 0 18px rgba(255, 30, 86, 0.75) !important;
+    }
+
+    /* Smart Key-Assist Highlight for Next Letter */
+    .kb-key.key-assist {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 14px var(--glow-1), inset 0 0 10px var(--glow-1);
+    }
+
+    /* Bottom Action Row */
+    .kb-action-row {
+      display: flex;
+      gap: clamp(6px, 1vw, 10px);
+      margin-top: 2px;
+    }
+
+    #btnEmpKey {
+      flex: 2.3;
+      height: clamp(34px, 5dvh, 44px);
+      border-radius: 11px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(16, 18, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: clamp(11px, 1.8vw, 13px);
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+      transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    #btnEmpKey.emp-ready {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 22px var(--glow-1), inset 0 0 12px var(--glow-1);
+      color: #06060c;
+    }
+
+    #btnEmpKey:active {
+      transform: scale(0.97);
+    }
+
+    #empFillBar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      transition: width 0.15s ease;
+      z-index: 0;
+    }
+
+    #empKeyText {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    #btnEmpKey.emp-ready #empKeyText {
+      text-shadow: none;
+    }
+
+    #btnClearKey {
+      flex: 1;
+      height: clamp(34px, 5dvh, 44px);
+      border-radius: 11px;
+      background: rgba(255, 30, 86, 0.12);
+      border: 1px solid rgba(255, 30, 86, 0.35);
+      color: #fda4af;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: clamp(10px, 1.7vw, 12px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.12s ease;
+    }
+
+    #btnClearKey:hover {
+      background: rgba(255, 30, 86, 0.22);
+      border-color: #ff1e56;
+    }
+
+    #btnClearKey:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom Scrollbar for small mobile modals */
+    .modal-scroll {
+      max-height: 92dvh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+  </style>
+</head>
+<body data-theme="acid-cyber">
+  <!-- Glitch / EMP Screen Flash Layer -->
+  <div id="fxFlash"></div>
+
+  <!-- =========================================================
+       3-ZONE RESPONSIVE APP SHELL
+       ========================================================= -->
+  <div id="appShell">
+
+    <!-- ZONE 1: TOP COMPACT GLASSMORPHIC HUD BAR -->
+    <header id="topHud" class="w-full shrink-0 z-20 px-2 sm:px-4 py-1.5 sm:py-2 glass border-x-0 border-t-0">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
+
+        <!-- Left: Score, Wave/Timer, Shield Hearts -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <div>
+            <div class="text-[9px] sm:text-[10px] font-mono-code uppercase tracking-wider text-slate-400 leading-none">Score</div>
+            <div id="hudScore" class="font-mono-code text-sm sm:text-lg font-extrabold text-white leading-tight">0</div>
+          </div>
+
+          <div class="h-6 w-px bg-white/10"></div>
+
+          <div>
+            <div id="hudWaveLabel" class="text-[9px] sm:text-[10px] font-mono-code uppercase tracking-wider text-slate-400 leading-none">Wave</div>
+            <div id="hudWave" class="font-mono-code text-sm sm:text-lg font-extrabold leading-tight" style="color: var(--accent-2);">01</div>
+          </div>
+
+          <div class="h-6 w-px bg-white/10"></div>
+
+          <!-- Shield Hearts -->
+          <div id="hudShields" class="flex items-center gap-0.5 sm:gap-1" title="Shield Integrity">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Center: Combo Pill & Live WPM/ACC -->
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <div id="hudComboPill" class="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/5 border border-white/10 font-mono-code text-xs sm:text-sm font-extrabold transition-all" style="color: var(--accent-1);">
+            1x
+          </div>
+          <div class="hidden sm:flex items-center gap-3 text-xs font-mono-code">
+            <span class="text-slate-400">WPM <strong id="hudWpm" class="text-white">0</strong></span>
+            <span class="text-slate-400">ACC <strong id="hudAcc" class="text-emerald-400">100%</strong></span>
+          </div>
+        </div>
+
+        <!-- Right: Quick Controls (Theme, Sound, Key-Assist, KB Toggle, Pause) -->
+        <div class="flex items-center gap-1 sm:gap-1.5">
+          <!-- Quick Theme Cycle -->
+          <button id="btnQuickTheme" class="hud-icon-btn rounded-lg p-1.5 sm:p-2 text-slate-200" title="Switch Theme">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+          </button>
+
+          <!-- Key-Assist Toggle -->
+          <button id="btnKeyAssist" class="hud-icon-btn active-toggle rounded-lg p-1.5 sm:p-2 text-slate-200" title="Toggle Key-Assist Highlight">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </button>
+
+          <!-- Keyboard Dock Toggle -->
+          <button id="btnToggleKb" class="hud-icon-btn active-toggle rounded-lg p-1.5 sm:p-2 text-slate-200" title="Show/Hide On-Screen Keyboard">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <!-- Audio Toggle -->
+          <button id="btnSound" class="hud-icon-btn active-toggle rounded-lg p-1.5 sm:p-2 text-slate-200" title="Mute / Unmute">
+            <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg id="iconSoundOff" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+
+          <!-- Pause Button -->
+          <button id="btnPause" class="hud-icon-btn rounded-lg p-1.5 sm:p-2 text-slate-200" title="Pause">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 4H6v16h4V4zM18 4h-4v16h4V4z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ZONE 2: CENTER INTERACTIVE HTML5 CANVAS ARENA -->
+    <main id="arenaContainer" class="relative flex-1 min-h-0 w-full overflow-hidden">
+      <canvas id="gameCanvas" class="block w-full h-full"></canvas>
+
+      <!-- Active Boss Health Bar Overlay (Top of Canvas) -->
+      <div id="bossBarWrap" class="hidden absolute top-2 left-1/2 -translate-x-1/2 w-[88%] max-w-md z-10 pointer-events-none">
+        <div class="glass rounded-xl px-3 py-1.5 border border-rose-500/40">
+          <div class="flex justify-between items-center text-[10px] font-mono-code uppercase tracking-widest text-rose-300 mb-1">
+            <span>⚠ BOSS DREADNOUGHT</span>
+            <span id="bossHpText">STAGE 1/3</span>
+          </div>
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="bossHpBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-200" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ZONE 3: BOTTOM TACTILE CYBER-RGB ON-SCREEN QWERTY KEYBOARD DOCK -->
+    <footer id="keyboardDock">
+      <div class="kb-inner">
+        <div class="kb-row" data-row="0"></div>
+        <div class="kb-row px-2 sm:px-5" data-row="1"></div>
+        <div class="kb-row px-5 sm:px-12" data-row="2"></div>
+        <div class="kb-action-row">
+          <button id="btnEmpKey" type="button" title="Press SPACE or Tap when 100%">
+            <div id="empFillBar"></div>
+            <span id="empKeyText">⚡ EMP OVERDRIVE 0%</span>
+          </button>
+          <button id="btnClearKey" type="button" title="Press BACKSPACE or ESC to unlock target">
+            <span>✕ CLEAR</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       START SCREEN OVERLAY
+       ========================================================= -->
+  <section id="startScreen" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-md">
+    <div class="glass modal-scroll rounded-3xl p-5 sm:p-7 w-full max-w-xl text-center relative">
+      <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl" style="background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-danger));"></div>
+
+      <!-- High Score Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono-code tracking-wider uppercase text-slate-300 mb-3">
+        <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-1);"></span>
+        HIGH SCORE: <strong id="menuHighScore" class="text-white">0</strong>
+      </div>
+
+      <!-- Title -->
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none mb-1.5 animate-title">
+        <span class="text-white">AURA TYPE</span> <span class="neon-text">// ULTRA</span>
+      </h1>
+      <p class="text-slate-400 text-xs sm:text-sm mb-5">
+        Type on your physical keyboard or tap/click the Cyber-RGB dock below.
+      </p>
+
+      <!-- 6 Live Themes -->
+      <div class="mb-4 text-left">
+        <div class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400 mb-1.5 text-center">Cyber Theme</div>
+        <div id="themeGrid" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Game Mode -->
+      <div class="mb-4 text-left">
+        <div class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400 mb-1.5 text-center">Game Mode</div>
+        <div id="modeGrid" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <button data-mode="arcade" class="pill-btn active rounded-xl py-2 px-2 text-xs font-bold">Arcade Waves</button>
+          <button data-mode="blitz" class="pill-btn rounded-xl py-2 px-2 text-xs font-bold">Blitz 60s</button>
+          <button data-mode="zen" class="pill-btn rounded-xl py-2 px-2 text-xs font-bold">Zen Flow</button>
+        </div>
+      </div>
+
+      <!-- Difficulty & Word Pack Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        <div>
+          <div class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400 mb-1.5">Difficulty</div>
+          <div id="diffGrid" class="grid grid-cols-2 gap-1.5">
+            <button data-diff="chill" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Chill</button>
+            <button data-diff="standard" class="pill-btn active rounded-xl py-1.5 text-xs font-bold">Standard</button>
+            <button data-diff="turbo" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Turbo</button>
+            <button data-diff="insane" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Insane</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400 mb-1.5">Word Pack</div>
+          <div id="packGrid" class="grid grid-cols-2 gap-1.5">
+            <button data-pack="cyber" class="pill-btn active rounded-xl py-1.5 text-xs font-bold">Cyber &amp; Gen Z</button>
+            <button data-pack="tech" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Tech &amp; Dev</button>
+            <button data-pack="space" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Space Sci-Fi</button>
+            <button data-pack="mixed" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Mixed All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Launch Button -->
+      <button id="btnLaunch" class="neon-btn w-full py-3.5 sm:py-4 rounded-2xl font-display text-lg sm:text-xl tracking-wider uppercase cursor-pointer">
+        LAUNCH MISSION
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAUSE OVERLAY
+       ========================================================= -->
+  <section id="pauseScreen" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="glass rounded-3xl p-7 w-full max-w-xs text-center">
+      <h2 class="font-display text-3xl font-extrabold text-white mb-1">PAUSED</h2>
+      <p class="text-slate-400 text-xs mb-6">Systems on standby. Your combo is safe.</p>
+      <div class="flex flex-col gap-2.5">
+        <button id="btnResume" class="neon-btn w-full py-3 rounded-xl font-display text-base uppercase">RESUME</button>
+        <button id="btnRestartFromPause" class="pill-btn w-full py-2.5 rounded-xl text-sm font-bold text-slate-200">RESTART</button>
+        <button id="btnMenuFromPause" class="pill-btn w-full py-2.5 rounded-xl text-sm font-bold text-slate-400">MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GAME OVER ("AURA WRAPPED" SUMMARY CARD)
+       ========================================================= -->
+  <section id="gameOverScreen" class="hidden fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass modal-scroll rounded-3xl p-5 sm:p-7 w-full max-w-md text-center relative">
+      <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl" style="background: linear-gradient(90deg, var(--accent-danger), var(--accent-2), var(--accent-1));"></div>
+
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="text-[11px] font-mono-code uppercase tracking-widest text-slate-400">AURA WRAPPED</span>
+        <span id="newBestBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-mono-code font-extrabold bg-amber-400 text-black">NEW BEST!</span>
+      </div>
+      <h2 id="gameOverTitle" class="font-display text-3xl font-extrabold text-white mb-4">MISSION COMPLETE</h2>
+
+      <!-- Rank Badge -->
+      <div class="inline-flex flex-col items-center justify-center w-24 h-24 rounded-3xl bg-white/5 border border-white/15 mb-4 shadow-xl">
+        <span class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400">RANK</span>
+        <span id="wrapRank" class="font-display text-5xl font-extrabold neon-text leading-none">S+</span>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5 text-left">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <div class="text-[10px] font-mono-code uppercase text-slate-400">Final Score</div>
+          <div id="wrapScore" class="font-mono-code text-lg font-extrabold text-white">0</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <div class="text-[10px] font-mono-code uppercase text-slate-400">Speed (WPM)</div>
+          <div id="wrapWpm" class="font-mono-code text-lg font-extrabold" style="color: var(--accent-1);">0</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <div class="text-[10px] font-mono-code uppercase text-slate-400">Accuracy</div>
+          <div id="wrapAcc" class="font-mono-code text-lg font-extrabold text-emerald-400">100%</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <div class="text-[10px] font-mono-code uppercase text-slate-400">Max Combo</div>
+          <div id="wrapCombo" class="font-mono-code text-lg font-extrabold" style="color: var(--accent-2);">0x</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <div class="text-[10px] font-mono-code uppercase text-slate-400">Words Destroyed</div>
+          <div id="wrapWords" class="font-mono-code text-lg font-extrabold text-white">0</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <div class="text-[10px] font-mono-code uppercase text-slate-400">Wave Reached</div>
+          <div id="wrapWave" class="font-mono-code text-lg font-extrabold text-white">1</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="btnPlayAgain" class="neon-btn flex-1 py-3.5 rounded-2xl font-display text-base uppercase cursor-pointer">PLAY AGAIN</button>
+        <button id="btnCopyStats" class="pill-btn px-4 py-3.5 rounded-2xl font-mono-code text-xs font-bold text-slate-200">COPY STATS</button>
+        <button id="btnMenuFromOver" class="pill-btn px-4 py-3.5 rounded-2xl font-mono-code text-xs font-bold text-slate-400">MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GAME ENGINE & SYNTHESIZER
+       ========================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. CONFIG: 6 THEMES, DIFFICULTIES, WORD PACKS
+         ------------------------------------------------------- */
+      const THEMES = [
+        { id: 'acid-cyber',        name: 'Acid Cyber',        c1: '#ccff00', c2: '#8b5cf6', grid: 'rgba(139, 92, 246, 0.14)' },
+        { id: 'hyper-pink',        name: 'Hyper Pink',        c1: '#ff2a85', c2: '#00f0ff', grid: 'rgba(0, 240, 255, 0.12)' },
+        { id: 'vapor-sunset',      name: 'Vapor Sunset',      c1: '#ff5e3a', c2: '#ffd000', grid: 'rgba(255, 94, 58, 0.14)' },
+        { id: 'matrix-ghost',      name: 'Matrix Ghost',      c1: '#00ff88', c2: '#10b981', grid: 'rgba(0, 255, 136, 0.11)' },
+        { id: 'arctic-frost',      name: 'Arctic Frost',      c1: '#38bdf8', c2: '#e0f2fe', grid: 'rgba(56, 189, 248, 0.13)' },
+        { id: 'crimson-overdrive', name: 'Crimson Drive',     c1: '#ff1e42', c2: '#ff7b00', grid: 'rgba(255, 30, 66, 0.14)' }
+      ];
+
+      const DIFFICULTIES = {
+        chill:    { speed: 0.70, spawnMs: 2100, wordsBase: 8,  shields: 5 },
+        standard: { speed: 1.00, spawnMs: 1550, wordsBase: 10, shields: 4 },
+        turbo:    { speed: 1.32, spawnMs: 1180, wordsBase: 13, shields: 3 },
+        insane:   { speed: 1.65, spawnMs: 900,  wordsBase: 16, shields: 2 }
+      };
+
+      const WORD_PACKS = {
+        cyber: {
+          short: ['aura', 'vibe', 'goat', 'peak', 'cook', 'neon', 'sync', 'glow', 'flux', 'drip', 'meta', 'hype', 'flex', 'slay', 'real', 'zero', 'void', 'echo', 'rift', 'dash'],
+          med:   ['cyber', 'synth', 'glitch', 'vapor', 'sigma', 'clutch', 'locked', 'banger', 'prism', 'nexus', 'hyper', 'ultra', 'laser', 'pulse', 'spark', 'turbo', 'cracked', 'phantom'],
+          long:  ['overdrive', 'cyberpunk', 'hologram', 'shockwave', 'aesthetic', 'chromatic', 'adrenaline', 'frequency', 'singularity', 'wavelength', 'mainframe']
+        },
+        tech: {
+          short: ['code', 'byte', 'node', 'ping', 'hack', 'grid', 'data', 'chip', 'rust', 'html', 'json', 'bash', 'loop', 'hash', 'port', 'root', 'kern', 'disk', 'fork', 'push'],
+          med:   ['server', 'render', 'shader', 'script', 'kernel', 'binary', 'crypto', 'neural', 'vector', 'matrix', 'docker', 'deploy', 'branch', 'commit', 'socket', 'router', 'thread'],
+          long:  ['algorithm', 'protocol', 'encryption', 'bandwidth', 'interface', 'compiler', 'framework', 'typescript', 'kubernetes', 'microservice', 'asynchronous']
+        },
+        space: {
+          short: ['star', 'moon', 'mars', 'nova', 'warp', 'beam', 'core', 'ship', 'hull', 'dock', 'fuel', 'dust', 'ring', 'void', 'flux', 'ion', 'jet', 'ray', 'sun', 'orb'],
+          med:   ['orbit', 'quasar', 'nebula', 'pulsar', 'galaxy', 'comet', 'meteor', 'rocket', 'planet', 'zenith', 'cosmos', 'photon', 'apollo', 'saturn', 'eclipse', 'horizon'],
+          long:  ['starlight', 'hyperdrive', 'supernova', 'astronaut', 'constellation', 'interstellar', 'trajectory', 'gravitational', 'observatory', 'exoplanet']
+        }
+      };
+
+      const BOSS_WORDS = [
+        ['dreadnought', 'overclocked', 'singularity'],
+        ['cybernetics', 'electromagnetic', 'annihilator'],
+        ['mainframe', 'cryptography', 'unstoppable'],
+        ['interstellar', 'hypervelocity', 'decentralized']
+      ];
+
+      const HYPE_WORDS = ['CRIT!', 'CLEAN!', 'COOKING!', 'AURA +100', 'GOATED!', 'LOCKED IN!', 'INSANE!'];
+
+      /* -------------------------------------------------------
+         2. WEB AUDIO API SYNTHESIZER
+         ------------------------------------------------------- */
+      class CyberAudio {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+        }
+        init() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        }
+        playKey(combo) {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          const freq = 480 + Math.min(combo * 16, 440);
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.exponentialRampToValueAtTime(170, t + 0.065);
+          g.gain.setValueAtTime(0.14, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.075);
+        }
+        playTypo() {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(130, t);
+          osc.frequency.exponentialRampToValueAtTime(58, t + 0.11);
+          g.gain.setValueAtTime(0.13, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.13);
+        }
+        playExplosion(heavy = false) {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          const dur = heavy ? 0.4 : 0.2;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = heavy ? 'sawtooth' : 'sine';
+          osc.frequency.setValueAtTime(heavy ? 190 : 280, t);
+          osc.frequency.exponentialRampToValueAtTime(34, t + dur);
+          g.gain.setValueAtTime(heavy ? 0.25 : 0.17, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + dur + 0.02);
+        }
+        playPowerUp() {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          [523, 659, 784, 1046].forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t + i * 0.055);
+            g.gain.setValueAtTime(0.11, t + i * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.14);
+            osc.connect(g); g.connect(this.ctx.destination);
+            osc.start(t + i * 0.055); osc.stop(t + i * 0.055 + 0.15);
+          });
+        }
+        playBossAlert() {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          for (let i = 0; i < 2; i++) {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, t + i * 0.25);
+            osc.frequency.linearRampToValueAtTime(440, t + i * 0.25 + 0.18);
+            g.gain.setValueAtTime(0.12, t + i * 0.25);
+            g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.25 + 0.22);
+            osc.connect(g); g.connect(this.ctx.destination);
+            osc.start(t + i * 0.25); osc.stop(t + i * 0.25 + 0.23);
+          }
+        }
+        playEmp() {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(200, t);
+          osc.frequency.exponentialRampToValueAtTime(28, t + 0.65);
+          g.gain.setValueAtTime(0.32, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.7);
+        }
+      }
+      const sfx = new CyberAudio();
+
+      /* -------------------------------------------------------
+         3. DOM REFERENCES & ON-SCREEN KEYBOARD BUILDER
+         ------------------------------------------------------- */
+      const arenaContainer = document.getElementById('arenaContainer');
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const fxFlash = document.getElementById('fxFlash');
+
+      const startScreen = document.getElementById('startScreen');
+      const pauseScreen = document.getElementById('pauseScreen');
+      const gameOverScreen = document.getElementById('gameOverScreen');
+      const keyboardDock = document.getElementById('keyboardDock');
+      const bossBarWrap = document.getElementById('bossBarWrap');
+      const bossHpBar = document.getElementById('bossHpBar');
+      const bossHpText = document.getElementById('bossHpText');
+
+      const hudScore = document.getElementById('hudScore');
+      const hudWaveLabel = document.getElementById('hudWaveLabel');
+      const hudWave = document.getElementById('hudWave');
+      const hudShields = document.getElementById('hudShields');
+      const hudComboPill = document.getElementById('hudComboPill');
+      const hudWpm = document.getElementById('hudWpm');
+      const hudAcc = document.getElementById('hudAcc');
+
+      const btnEmpKey = document.getElementById('btnEmpKey');
+      const empFillBar = document.getElementById('empFillBar');
+      const empKeyText = document.getElementById('empKeyText');
+      const btnClearKey = document.getElementById('btnClearKey');
+
+      // Build QWERTY Keyboard
+      const QWERTY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+      const keyElements = {};
+
+      QWERTY_ROWS.forEach((rowStr, idx) => {
+        const rowEl = document.querySelector(`.kb-row[data-row="${idx}"]`);
+        for (const ch of rowStr) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kb-key';
+          btn.dataset.key = ch;
+          btn.textContent = ch.toUpperCase();
+
+          // Zero-latency pointerdown for both Mouse & Multi-Touch
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            triggerVisualKey(ch);
+            handleCharInput(ch);
+          });
+
+          rowEl.appendChild(btn);
+          keyElements[ch] = btn;
+        }
+      });
+
+      function triggerVisualKey(ch, isError = false) {
+        const el = keyElements[ch];
+        if (!el) return;
+        const cls = isError ? 'key-error' : 'pressed';
+        el.classList.remove('pressed', 'key-error');
+        void el.offsetWidth;
+        el.classList.add(cls);
+        setTimeout(() => el.classList.remove(cls), 130);
+      }
+
+      // Build Theme Selector Grid in Start Menu
+      const themeGrid = document.getElementById('themeGrid');
+      THEMES.forEach((t, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.themeId = t.id;
+        b.className = `pill-btn ${i === 0 ? 'active' : ''} rounded-xl py-1.5 px-2 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5`;
+        b.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${t.c1}; box-shadow:0 0 8px ${t.c1};"></span><span class="truncate">${t.name}</span>`;
+        b.addEventListener('click', () => setTheme(t.id));
+        themeGrid.appendChild(b);
+      });
+
+      /* -------------------------------------------------------
+         4. STATE VARIABLES
+         ------------------------------------------------------- */
+      let themeIdx = 0;
+      let currentMode = 'arcade';     // 'arcade' | 'blitz' | 'zen'
+      let currentDiff = 'standard';   // 'chill' | 'standard' | 'turbo' | 'insane'
+      let currentPack = 'cyber';      // 'cyber' | 'tech' | 'space' | 'mixed'
+      let keyAssistOn = true;
+      let kbVisible = true;
+      let gameState = 'menu';         // 'menu' | 'playing' | 'paused' | 'gameover'
+
+      let cw = 800, ch = 500, dpr = 1;
+      let highScore = parseInt(localStorage.getItem('aura_ultra_highscore') || '0', 10);
+      document.getElementById('menuHighScore').textContent = highScore.toLocaleString();
+
+      // Entities
+      let enemies = [];
+      let lasers = [];
+      let particles = [];
+      let popups = [];
+      let shockwaves = [];
+      let stars = [];
+
+      const player = {
+        x: 400, y: 450,
+        angle: -Math.PI / 2, targetAngle: -Math.PI / 2,
+        recoil: 0, muzzle: 0, shieldRot: 0
+      };
+
+      // Session Metrics
+      let score = 0;
+      let wave = 1;
+      let shields = 4;
+      let maxShields = 4;
+      let combo = 0;
+      let maxCombo = 0;
+      let empCharge = 0;
+      let cryoTimer = 0;
+      let blitzTime = 60;
+      let totalKeys = 0;
+      let correctKeys = 0;
+      let wordsDestroyed = 0;
+      let lockedId = null;
+      let nextId = 1;
+
+      let waveSpawned = 0;
+      let waveTarget = 10;
+      let spawnCooldown = 0;
+      let gridScroll = 0;
+      let shake = 0;
+      let startTime = 0;
+      let pausedAccum = 0;
+      let pauseStamp = 0;
+      let lastTime = 0;
+
+      /* -------------------------------------------------------
+         5. THEME & CANVAS RESIZING
+         ------------------------------------------------------- */
+      function getTheme() { return THEMES[themeIdx]; }
+
+      function setTheme(id) {
+        const idx = THEMES.findIndex(t => t.id === id);
+        if (idx === -1) return;
+        themeIdx = idx;
+        document.body.setAttribute('data-theme', id);
+        document.querySelectorAll('#themeGrid button').forEach(b => {
+          b.classList.toggle('active', b.dataset.themeId === id);
+        });
+      }
+
+      function cycleTheme() {
+        const next = THEMES[(themeIdx + 1) % THEMES.length];
+        setTheme(next.id);
+      }
+
+      function resizeArena() {
+        const rect = arenaContainer.getBoundingClientRect();
+        cw = Math.max(100, rect.width);
+        ch = Math.max(100, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        player.x = cw / 2;
+        player.y = ch - Math.min(54, ch * 0.12);
+      }
+
+      function initStars() {
+        stars = [];
+        for (let i = 0; i < 65; i++) {
+          stars.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            z: 0.4 + Math.random() * 1.6,
+            r: 0.8 + Math.random() * 1.6
+          });
+        }
+      }
+
+      window.addEventListener('resize', resizeArena);
+      resizeArena();
+      initStars();
+
+      /* -------------------------------------------------------
+         6. GAME FLOW & WORD SELECTION
+         ------------------------------------------------------- */
+      function startGame() {
+        sfx.init();
+        const cfg = DIFFICULTIES[currentDiff];
+
+        enemies = []; lasers = []; particles = []; popups = []; shockwaves = [];
+        score = 0;
+        wave = 1;
+        shields = cfg.shields;
+        maxShields = cfg.shields;
+        combo = 0;
+        maxCombo = 0;
+        empCharge = 0;
+        cryoTimer = 0;
+        blitzTime = 60;
+        totalKeys = 0;
+        correctKeys = 0;
+        wordsDestroyed = 0;
+        lockedId = null;
+        waveSpawned = 0;
+        waveTarget = cfg.wordsBase;
+        spawnCooldown = 350;
+        shake = 0;
+
+        startTime = performance.now();
+        pausedAccum = 0;
+        gameState = 'playing';
+
+        startScreen.classList.add('hidden');
+        pauseScreen.classList.add('hidden');
+        gameOverScreen.classList.add('hidden');
+        bossBarWrap.classList.add('hidden');
+
+        resizeArena();
+        updateHud();
+        updateKeyAssist();
+      }
+
+      function pauseGame() {
+        if (gameState !== 'playing') return;
+        gameState = 'paused';
+        pauseStamp = performance.now();
+        pauseScreen.classList.remove('hidden');
+      }
+
+      function resumeGame() {
+        if (gameState !== 'paused') return;
+        pausedAccum += performance.now() - pauseStamp;
+        gameState = 'playing';
+        pauseScreen.classList.add('hidden');
+        lastTime = performance.now();
+      }
+
+      function returnToMenu() {
+        gameState = 'menu';
+        enemies = []; lasers = []; lockedId = null;
+        bossBarWrap.classList.add('hidden');
+        pauseScreen.classList.add('hidden');
+        gameOverScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+        document.getElementById('menuHighScore').textContent = highScore.toLocaleString();
+        updateKeyAssist();
+      }
+
+      function endGame(reason = 'CORE BREACHED') {
+        gameState = 'gameover';
+        sfx.playExplosion(true);
+        bossBarWrap.classList.add('hidden');
+        gameOverScreen.classList.remove('hidden');
+
+        const elapsedMin = Math.max((performance.now() - startTime - pausedAccum) / 60000, 0.04);
+        const wpm = Math.round((correctKeys / 5) / elapsedMin);
+        const acc = totalKeys > 0 ? Math.round((correctKeys / totalKeys) * 100) : 100;
+
+        let isNewBest = false;
+        if (score > highScore) {
+          highScore = score;
+          localStorage.setItem('aura_ultra_highscore', String(highScore));
+          isNewBest = true;
+        }
+
+        let rank = 'C';
+        if (score >= 7000 && acc >= 92) rank = 'S+';
+        else if (score >= 4000 && acc >= 88) rank = 'S';
+        else if (score >= 2200) rank = 'A';
+        else if (score >= 1000) rank = 'B';
+
+        document.getElementById('gameOverTitle').textContent = reason;
+        document.getElementById('newBestBadge').classList.toggle('hidden', !isNewBest);
+        document.getElementById('wrapRank').textContent = rank;
+        document.getElementById('wrapScore').textContent = score.toLocaleString();
+        document.getElementById('wrapWpm').textContent = wpm;
+        document.getElementById('wrapAcc').textContent = acc + '%';
+        document.getElementById('wrapCombo').textContent = maxCombo + 'x';
+        document.getElementById('wrapWords').textContent = wordsDestroyed;
+        document.getElementById('wrapWave').textContent = wave;
+      }
+
+      function getWordPool(tier) {
+        if (currentPack === 'mixed') {
+          return [...WORD_PACKS.cyber[tier], ...WORD_PACKS.tech[tier], ...WORD_PACKS.space[tier]];
+        }
+        return WORD_PACKS[currentPack][tier];
+      }
+
+      function pickUniqueWord(tier) {
+        const usedFirst = new Set(enemies.map(e => e.word[0]));
+        const pool = getWordPool(tier);
+        const filtered = pool.filter(w => !usedFirst.has(w[0]));
+        const list = filtered.length > 0 ? filtered : pool;
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      /* -------------------------------------------------------
+         7. ENEMY SPAWNING (ARCHETYPES, POWER-UPS, BOSS)
+         ------------------------------------------------------- */
+      function spawnEnemy(forcedType = null) {
+        const cfg = DIFFICULTIES[currentDiff];
+        const margin = Math.min(95, cw * 0.14);
+        const x = margin + Math.random() * Math.max(40, cw - margin * 2);
+
+        // Determine Archetype
+        let type = forcedType;
+        if (!type) {
+          const r = Math.random();
+          if (r < 0.09) type = 'powerup';
+          else if (r < 0.44) type = 'scout';
+          else if (r < 0.78) type = 'striker';
+          else type = 'cruiser';
+        }
+
+        if (type === 'boss') {
+          const stages = BOSS_WORDS[Math.floor(Math.random() * BOSS_WORDS.length)];
+          sfx.playBossAlert();
+          bossBarWrap.classList.remove('hidden');
+          enemies.push({
+            id: nextId++,
+            type: 'boss',
+            stages,
+            stageIdx: 0,
+            word: stages[0],
+            typed: 0,
+            x: cw / 2,
+            y: -45,
+            speed: 17 * cfg.speed,
+            zigPhase: 0,
+            minionTimer: 3.5,
+            hitFlash: 0,
+            shakeX: 0
+          });
+          updateBossBar();
+          spawnPopup(cw / 2, ch * 0.3, '⚠ BOSS DREADNOUGHT', '#ff1e56', 24);
+          return;
+        }
+
+        if (type === 'powerup') {
+          const pTypes = [
+            { kind: 'cryo',   word: 'cryo',   label: '[CRYO]',   color: '#38bdf8' },
+            { kind: 'shield', word: 'shield', label: '[SHIELD]', color: '#00ff88' },
+            { kind: 'charge', word: 'charge', label: '[CHARGE]', color: '#ffd000' }
+          ];
+          const chosen = pTypes[Math.floor(Math.random() * pTypes.length)];
+          enemies.push({
+            id: nextId++,
+            type: 'powerup',
+            powerKind: chosen.kind,
+            powerColor: chosen.color,
+            badge: chosen.label,
+            word: chosen.word,
+            typed: 0,
+            x, y: -30,
+            speed: (46 + wave * 3.5) * cfg.speed,
+            zigPhase: Math.random() * Math.PI * 2,
+            hitFlash: 0, shakeX: 0
+          });
+          return;
+        }
+
+        const tier = type === 'scout' ? 'short' : type === 'striker' ? 'med' : 'long';
+        const baseSpeed = type === 'scout' ? 56 : type === 'striker' ? 43 : 30;
+        enemies.push({
+          id: nextId++,
+          type,
+          word: pickUniqueWord(tier),
+          typed: 0,
+          x, y: -30,
+          speed: (baseSpeed + wave * 4.2) * cfg.speed,
+          zigPhase: Math.random() * Math.PI * 2,
+          hitFlash: 0, shakeX: 0
+        });
+      }
+
+      function updateBossBar() {
+        const boss = enemies.find(e => e.type === 'boss');
+        if (!boss) {
+          bossBarWrap.classList.add('hidden');
+          return;
+        }
+        bossBarWrap.classList.remove('hidden');
+        const total = boss.stages.length;
+        const remain = total - boss.stageIdx;
+        bossHpBar.style.width = `${(remain / total) * 100}%`;
+        bossHpText.textContent = `STAGE ${boss.stageIdx + 1}/${total}`;
+      }
+
+      /* -------------------------------------------------------
+         8. EMP OVERDRIVE & INPUT HANDLING
+         ------------------------------------------------------- */
+      function triggerEmp() {
+        if (gameState !== 'playing' || empCharge < 100) return;
+        empCharge = 0;
+        sfx.playEmp();
+        shake = 18;
+        flashScreen('flash-emp');
+
+        const theme = getTheme();
+        shockwaves.push({ x: player.x, y: player.y, r: 16, maxR: Math.hypot(cw, ch), alpha: 1, color: theme.c1 });
+
+        const kept = [];
+        for (const e of enemies) {
+          if (e.type === 'boss') {
+            e.y = Math.max(45, e.y - 130);
+            e.hitFlash = 1;
+            spawnParticles(e.x, e.y, '#ff1e56', 20);
+            kept.push(e);
+          } else {
+            score += 60 * getMultiplier();
+            wordsDestroyed++;
+            spawnParticles(e.x, e.y, theme.c1, 16);
+          }
+        }
+        enemies = kept;
+        lockedId = null;
+        spawnPopup(cw / 2, ch * 0.4, '⚡ EMP OVERDRIVE!', theme.c1, 26);
+        updateHud();
+        updateKeyAssist();
+      }
+
+      function clearTarget() {
+        if (gameState !== 'playing') return;
+        lockedId = null;
+        updateKeyAssist();
+      }
+
+      function getMultiplier() {
+        if (combo >= 25) return 4;
+        if (combo >= 15) return 3;
+        if (combo >= 7) return 2;
+        return 1;
+      }
+
+      function handleCharInput(char) {
+        if (gameState !== 'playing') return;
+        const key = char.toLowerCase();
+        if (!/^[a-z]$/.test(key)) return;
+
+        sfx.init();
+        totalKeys++;
+
+        let target = enemies.find(e => e.id === lockedId);
+
+        // Auto-lock closest matching enemy if none locked
+        if (!target) {
+          const matches = enemies.filter(e => e.word[0] === key);
+          if (matches.length > 0) {
+            matches.sort((a, b) => b.y - a.y);
+            target = matches[0];
+            lockedId = target.id;
+          }
+        }
+
+        if (target && target.word[target.typed] === key) {
+          // HIT!
+          correctKeys++;
+          combo++;
+          if (combo > maxCombo) maxCombo = combo;
+
+          target.typed++;
+          target.y = Math.max(20, target.y - (target.type === 'boss' ? 5 : 11));
+          target.hitFlash = 1;
+
+          // Aim & Fire Plasma Beam
+          const dx = target.x - player.x;
+          const dy = target.y - player.y;
+          player.targetAngle = Math.atan2(dy, dx);
+          player.recoil = 7;
+          player.muzzle = 1;
+
+          const theme = getTheme();
+          const beamColor = target.type === 'boss' ? '#ff1e56' : target.type === 'powerup' ? target.powerColor : theme.c1;
+          lasers.push({
+            x1: player.x + Math.cos(player.targetAngle) * 22,
+            y1: player.y + Math.sin(player.targetAngle) * 22,
+            x2: target.x,
+            y2: target.y,
+            alpha: 1,
+            color: beamColor
+          });
+
+          spawnParticles(target.x, target.y, theme.c2, 6);
+          sfx.playKey(combo);
+          empCharge = Math.min(100, empCharge + 3.2);
+
+          if (combo === 15) {
+            spawnPopup(cw / 2, ch * 0.36, '🔥 HYPER AURA ACTIVATED!', theme.c1, 22);
+          }
+
+          // Word Completed?
+          if (target.typed >= target.word.length) {
+            if (target.type === 'boss' && target.stageIdx < target.stages.length - 1) {
+              // Boss advances to next stage
+              target.stageIdx++;
+              target.word = target.stages[target.stageIdx];
+              target.typed = 0;
+              target.y = Math.max(40, target.y - 45);
+              score += 250 * getMultiplier();
+              sfx.playExplosion(true);
+              shake = 12;
+              spawnParticles(target.x, target.y, '#ff1e56', 28);
+              spawnPopup(target.x, target.y, 'ARMOR CRACKED!', '#ffd000', 18);
+              updateBossBar();
+            } else {
+              // Destroyed!
+              const mult = getMultiplier();
+              const basePts = target.type === 'boss' ? 800 : target.word.length * 22;
+              const pts = basePts * mult;
+              score += pts;
+              wordsDestroyed++;
+
+              if (target.type === 'powerup') {
+                sfx.playPowerUp();
+                if (target.powerKind === 'cryo') {
+                  cryoTimer = 6.0;
+                  spawnPopup(target.x, target.y, '❄ CRYO FREEZE 6s', '#38bdf8', 19);
+                } else if (target.powerKind === 'shield') {
+                  shields = Math.min(maxShields, shields + 1);
+                  spawnPopup(target.x, target.y, '💚 +1 SHIELD', '#00ff88', 19);
+                } else if (target.powerKind === 'charge') {
+                  empCharge = Math.min(100, empCharge + 45);
+                  spawnPopup(target.x, target.y, '⚡ +45% EMP', '#ffd000', 19);
+                }
+              } else {
+                sfx.playExplosion(target.type === 'boss');
+                const hype = target.type === 'boss'
+                  ? `BOSS DESTROYED +${pts}`
+                  : (combo > 0 && combo % 10 === 0 ? HYPE_WORDS[Math.floor(Math.random() * HYPE_WORDS.length)] : `+${pts}`);
+                spawnPopup(target.x, target.y, hype, beamColor, target.type === 'boss' ? 22 : 16);
+              }
+
+              shake = target.type === 'boss' ? 16 : 6;
+              spawnParticles(target.x, target.y, beamColor, target.type === 'boss' ? 45 : 20);
+              shockwaves.push({ x: target.x, y: target.y, r: 8, maxR: target.type === 'boss' ? 140 : 55, alpha: 0.9, color: beamColor });
+
+              enemies = enemies.filter(e => e.id !== target.id);
+              lockedId = null;
+              if (target.type === 'boss') updateBossBar();
+            }
+          }
+        } else {
+          // TYPO / MISS
+          combo = 0;
+          sfx.playTypo();
+          triggerVisualKey(key, true);
+          flashScreen('flash-danger');
+          if (target) target.shakeX = 10;
+        }
+
+        updateHud();
+        updateKeyAssist();
+      }
+
+      // Physical Keyboard Sync
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (gameState === 'menu' && e.key === 'Enter') {
+          e.preventDefault();
+          startGame();
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (gameState === 'playing') {
+            if (lockedId !== null) clearTarget();
+            else pauseGame();
+          } else if (gameState === 'paused') {
+            resumeGame();
+          }
+          return;
+        }
+        if (gameState !== 'playing') return;
+
+        if (e.key === ' ') {
+          e.preventDefault();
+          triggerEmp();
+          return;
+        }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          clearTarget();
+          return;
+        }
+        if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key)) {
+          const ch = e.key.toLowerCase();
+          triggerVisualKey(ch);
+          handleCharInput(ch);
+        }
+      });
+
+      /* -------------------------------------------------------
+         9. HUD & SMART KEY-ASSIST UPDATER
+         ------------------------------------------------------- */
+      function flashScreen(cls) {
+        fxFlash.classList.remove('flash-danger', 'flash-emp');
+        void fxFlash.offsetWidth;
+        fxFlash.classList.add(cls);
+      }
+
+      function updateKeyAssist() {
+        Object.values(keyElements).forEach(el => el.classList.remove('key-assist'));
+        if (!keyAssistOn || gameState !== 'playing') return;
+        const target = enemies.find(e => e.id === lockedId);
+        if (target && target.word[target.typed]) {
+          const nextChar = target.word[target.typed];
+          if (keyElements[nextChar]) keyElements[nextChar].classList.add('key-assist');
+        }
+      }
+
+      function updateHud() {
+        hudScore.textContent = score.toLocaleString();
+
+        if (currentMode === 'blitz') {
+          hudWaveLabel.textContent = 'Time';
+          hudWave.textContent = Math.ceil(blitzTime) + 's';
+        } else {
+          hudWaveLabel.textContent = 'Wave';
+          hudWave.textContent = String(wave).padStart(2, '0');
+        }
+
+        // Shields
+        if (currentMode === 'zen') {
+          hudShields.innerHTML = `<span class="text-[11px] font-mono-code font-bold text-emerald-400">ZEN ∞</span>`;
+        } else {
+          let html = '';
+          for (let i = 0; i < maxShields; i++) {
+            const active = i < shields;
+            html += `<span class="text-xs sm:text-sm ${active ? 'text-rose-500 drop-shadow-[0_0_6px_rgba(244,63,94,0.8)]' : 'text-slate-700'}">♥</span>`;
+          }
+          hudShields.innerHTML = html;
+        }
+
+        const mult = getMultiplier();
+        hudComboPill.textContent = combo >= 15 ? `🔥 ${mult}x (${combo})` : `${mult}x`;
+
+        const elapsedMin = Math.max((performance.now() - startTime - pausedAccum) / 60000, 0.02);
+        const wpm = Math.round((correctKeys / 5) / elapsedMin);
+        const acc = totalKeys > 0 ? Math.round((correctKeys / totalKeys) * 100) : 100;
+        hudWpm.textContent = isFinite(wpm) ? wpm : 0;
+        hudAcc.textContent = acc + '%';
+
+        // EMP Bar in Keyboard Dock
+        const pct = Math.floor(empCharge);
+        empFillBar.style.width = pct + '%';
+        if (pct >= 100) {
+          btnEmpKey.classList.add('emp-ready');
+          empKeyText.textContent = '⚡ EMP READY — TAP OR SPACE!';
+        } else {
+          btnEmpKey.classList.remove('emp-ready');
+          empKeyText.textContent = `⚡ EMP OVERDRIVE ${pct}%`;
+        }
+      }
+
+      /* -------------------------------------------------------
+         10. PARTICLES & POPUPS
+         ------------------------------------------------------- */
+      function spawnParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 55 + Math.random() * 230;
+          particles.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            size: 2 + Math.random() * 3.5,
+            alpha: 1,
+            decay: 1.6 + Math.random() * 1.4,
+            color
+          });
+        }
+      }
+
+      function spawnPopup(x, y, text, color, size = 16) {
+        popups.push({
+          x: Math.max(85, Math.min(cw - 85, x)),
+          y, text, color, size,
+          alpha: 1, vy: -46
+        });
+      }
+
+      /* -------------------------------------------------------
+         11. UPDATE & RENDER LOOP (60FPS)
+         ------------------------------------------------------- */
+      function update(dt) {
+        const hyperBoost = combo >= 15 ? 1.8 : 1.0;
+        gridScroll = (gridScroll + dt * 48 * hyperBoost) % 44;
+
+        // Parallax Stars
+        for (const s of stars) {
+          s.y += dt * 26 * s.z * hyperBoost;
+          if (s.y > ch) { s.y = 0; s.x = Math.random() * cw; }
+        }
+
+        if (gameState !== 'playing') return;
+
+        // Blitz Countdown
+        if (currentMode === 'blitz') {
+          blitzTime -= dt;
+          if (blitzTime <= 0) {
+            blitzTime = 0;
+            updateHud();
+            endGame('TIME UP // BLITZ');
+            return;
+          }
+          hudWave.textContent = Math.ceil(blitzTime) + 's';
+        }
+
+        if (cryoTimer > 0) cryoTimer = Math.max(0, cryoTimer - dt);
+
+        // Smooth Turret Aim & Effects
+        let diffAngle = player.targetAngle - player.angle;
+        while (diffAngle > Math.PI) diffAngle -= Math.PI * 2;
+        while (diffAngle < -Math.PI) diffAngle += Math.PI * 2;
+        player.angle += diffAngle * Math.min(1, dt * 18);
+        player.recoil = Math.max(0, player.recoil - dt * 36);
+        player.muzzle = Math.max(0, player.muzzle - dt * 10);
+        player.shieldRot += dt * 1.4;
+        shake = Math.max(0, shake - dt * 44);
+
+        // Spawning
+        const cfg = DIFFICULTIES[currentDiff];
+        spawnCooldown -= dt * 1000;
+        if (spawnCooldown <= 0 && (currentMode === 'blitz' || waveSpawned < waveTarget)) {
+          const isBossWave = currentMode === 'arcade' && wave % 4 === 0 && waveSpawned === waveTarget - 1;
+          spawnEnemy(isBossWave ? 'boss' : null);
+          waveSpawned++;
+          spawnCooldown = Math.max(480, cfg.spawnMs - wave * 55);
+        }
+
+        // Next Wave Check (Arcade & Zen)
+        if (currentMode !== 'blitz' && waveSpawned >= waveTarget && enemies.length === 0) {
+          wave++;
+          waveSpawned = 0;
+          waveTarget = cfg.wordsBase + Math.floor(wave * 1.6);
+          spawnCooldown = 850;
+          spawnPopup(cw / 2, ch * 0.34, `WAVE ${String(wave).padStart(2, '0')} CLEAR!`, getTheme().c2, 24);
+          updateHud();
+        }
+
+        // Update Enemies
+        const slowFactor = cryoTimer > 0 ? 0.35 : 1.0;
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const e = enemies[i];
+          e.hitFlash = Math.max(0, e.hitFlash - dt * 6);
+          e.shakeX *= 0.82;
+
+          // Motion
+          const dx = player.x - e.x;
+          const dy = player.y - e.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          e.y += e.speed * slowFactor * dt;
+
+          if (e.type === 'striker') {
+            e.zigPhase += dt * 3.5;
+            e.x += Math.sin(e.zigPhase) * 65 * slowFactor * dt;
+          } else {
+            e.x += (dx / dist) * e.speed * 0.2 * slowFactor * dt;
+          }
+
+          // Boss drops mini-word interceptors
+          if (e.type === 'boss') {
+            e.minionTimer -= dt;
+            if (e.minionTimer <= 0 && enemies.length < 6) {
+              e.minionTimer = 4.2;
+              spawnEnemy('scout');
+            }
+          }
+
+          const pad = 52;
+          e.x = Math.max(pad, Math.min(cw - pad, e.x));
+
+          // Breach Check
+          if (Math.hypot(e.x - player.x, e.y - player.y) < 36 || e.y >= ch - 26) {
+            enemies.splice(i, 1);
+            if (e.id === lockedId) { lockedId = null; updateKeyAssist(); }
+            if (e.type === 'boss') updateBossBar();
+
+            if (currentMode !== 'zen') {
+              shields--;
+              combo = 0;
+              shake = 16;
+              flashScreen('flash-danger');
+              sfx.playExplosion(true);
+              spawnParticles(player.x, player.y, '#ff1e56', 24);
+              updateHud();
+              if (shields <= 0) {
+                endGame('CORE BREACHED');
+                return;
+              }
+            }
+          }
+        }
+
+        // Update VFX
+        for (let i = lasers.length - 1; i >= 0; i--) {
+          lasers[i].alpha -= dt * 7.5;
+          if (lasers[i].alpha <= 0) lasers.splice(i, 1);
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.vx *= 0.95; p.vy *= 0.95;
+          p.alpha -= p.decay * dt;
+          if (p.alpha <= 0) particles.splice(i, 1);
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          popups[i].y += popups[i].vy * dt;
+          popups[i].alpha -= dt * 1.15;
+          if (popups[i].alpha <= 0) popups.splice(i, 1);
+        }
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += dt * 1200;
+          sw.alpha -= dt * 1.5;
+          if (sw.alpha <= 0 || sw.r >= sw.maxR) shockwaves.splice(i, 1);
+        }
+      }
+
+      function render() {
+        const theme = getTheme();
+        ctx.save();
+
+        if (shake > 0.2) {
+          ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+        }
+
+        // 1. Deep Obsidian Base + Pulsing Nebula Glow
+        ctx.fillStyle = '#06060c';
+        ctx.fillRect(0, 0, cw, ch);
+
+        const neb = ctx.createRadialGradient(cw / 2, ch * 0.85, 10, cw / 2, ch * 0.85, Math.max(cw, ch) * 0.75);
+        neb.addColorStop(0, combo >= 15 ? theme.c1 + '22' : theme.c2 + '1c');
+        neb.addColorStop(1, 'transparent');
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, cw, ch);
+
+        // 2. Parallax Starfield
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        for (const s of stars) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. 3D Perspective Synthwave Grid
+        ctx.strokeStyle = theme.grid;
+        ctx.lineWidth = 1;
+        for (let y = gridScroll; y < ch; y += 44) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+        }
+        const midX = cw / 2;
+        for (let i = -12; i <= 12; i++) {
+          ctx.beginPath();
+          ctx.moveTo(midX + i * 38, 0);
+          ctx.lineTo(midX + i * 105, ch);
+          ctx.stroke();
+        }
+
+        // Cryo Freeze Icy Vignette
+        if (cryoTimer > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(0, 0, cw, ch);
+          ctx.restore();
+        }
+
+        // 4. Shockwaves
+        for (const sw of shockwaves) {
+          ctx.save();
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = Math.max(0, sw.alpha);
+          ctx.lineWidth = 5;
+          ctx.shadowColor = sw.color; ctx.shadowBlur = 20;
+          ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // 5. Plasma Lasers
+        for (const l of lasers) {
+          ctx.save();
+          ctx.strokeStyle = l.color;
+          ctx.globalAlpha = Math.max(0, l.alpha);
+          ctx.lineWidth = 3.5;
+          ctx.shadowColor = l.color; ctx.shadowBlur = 14;
+          ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // 6. Enemies & Player Starfighter
+        if (gameState === 'playing' || gameState === 'paused') {
+          drawEnemies(theme);
+          drawPlayer(theme);
+        }
+
+        // 7. Particles
+        for (const p of particles) {
+          ctx.save();
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.shadowColor = p.color; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // 8. Floating Popups
+        for (const pop of popups) {
+          ctx.save();
+          ctx.font = `800 ${pop.size}px "Syne", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.globalAlpha = Math.max(0, pop.alpha);
+          ctx.shadowColor = pop.color; ctx.shadowBlur = 12;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawPlayer(theme) {
+        ctx.save();
+        ctx.translate(player.x, player.y);
+
+        // Rotating Energy Shield Ring
+        ctx.save();
+        ctx.rotate(player.shieldRot);
+        ctx.strokeStyle = combo >= 15 ? theme.c1 : theme.c2;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Ship Body
+        ctx.rotate(player.angle);
+        ctx.translate(-player.recoil, 0);
+
+        // Animated Plasma Thruster
+        const flameLen = 10 + Math.random() * 10;
+        ctx.fillStyle = theme.c2;
+        ctx.beginPath();
+        ctx.moveTo(-12, -5);
+        ctx.lineTo(-12 - flameLen, 0);
+        ctx.lineTo(-12, 5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Geometric Starfighter
+        ctx.shadowColor = theme.c1; ctx.shadowBlur = 16;
+        ctx.fillStyle = '#0e1120';
+        ctx.strokeStyle = theme.c1;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.lineTo(-12, -14);
+        ctx.lineTo(-7, 0);
+        ctx.lineTo(-12, 14);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Muzzle Flash
+        if (player.muzzle > 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.globalAlpha = player.muzzle;
+          ctx.beginPath(); ctx.arc(24, 0, 7 * player.muzzle, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawEnemies(theme) {
+        const fontSize = cw < 480 ? 13 : 15;
+        ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+        ctx.textBaseline = 'middle';
+
+        for (const e of enemies) {
+          const isLocked = e.id === lockedId;
+          const typedStr = e.word.slice(0, e.typed);
+          const remStr = e.word.slice(e.typed);
+          const textW = ctx.measureText(e.word).width;
+          const padX = e.type === 'boss' ? 18 : 12;
+          const boxW = textW + padX * 2;
+          const boxH = e.type === 'boss' ? 34 : 28;
+
+          // Sightline to Locked Target
+          if (isLocked) {
+            ctx.save();
+            ctx.strokeStyle = theme.c1 + '44';
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(e.x, e.y); ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.translate(e.x + (e.shakeX ? (Math.random() - 0.5) * e.shakeX : 0), e.y);
+
+          const accent = e.type === 'boss'
+            ? '#ff1e56'
+            : e.type === 'powerup'
+              ? e.powerColor
+              : isLocked ? theme.c1 : 'rgba(255,255,255,0.24)';
+
+          ctx.fillStyle = e.hitFlash > 0 ? 'rgba(255,255,255,0.24)' : 'rgba(11, 12, 22, 0.88)';
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = isLocked || e.type === 'boss' || e.type === 'powerup' ? 2.2 : 1.2;
+
+          if (isLocked || e.type === 'boss' || e.type === 'powerup') {
+            ctx.shadowColor = accent; ctx.shadowBlur = 14;
+          }
+
+          ctx.beginPath();
+          ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, boxH / 2);
+          ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          // Power-Up Badge above word
+          if (e.type === 'powerup') {
+            ctx.font = '800 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = e.powerColor;
+            ctx.fillText(e.badge, 0, -boxH / 2 - 8);
+            ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'left';
+          }
+
+          // Typed & Remaining Text
+          const startX = -textW / 2;
+          if (typedStr) {
+            ctx.fillStyle = e.type === 'powerup' ? e.powerColor : theme.c1;
+            ctx.fillText(typedStr, startX, 1);
+          }
+          const typedW = ctx.measureText(typedStr).width;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(remStr, startX + typedW, 1);
+
+          ctx.restore();
+        }
+      }
+
+      function loop(ts) {
+        if (!lastTime) lastTime = ts;
+        const dt = Math.min(0.05, (ts - lastTime) / 1000);
+        lastTime = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      /* -------------------------------------------------------
+         12. UI EVENT LISTENERS
+         ------------------------------------------------------- */
+      document.querySelectorAll('#modeGrid button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#modeGrid button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          currentMode = b.dataset.mode;
+        });
+      });
+
+      document.querySelectorAll('#diffGrid button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#diffGrid button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          currentDiff = b.dataset.diff;
+        });
+      });
+
+      document.querySelectorAll('#packGrid button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#packGrid button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          currentPack = b.dataset.pack;
+        });
+      });
+
+      document.getElementById('btnLaunch').addEventListener('click', startGame);
+      document.getElementById('btnPlayAgain').addEventListener('click', startGame);
+      document.getElementById('btnPause').addEventListener('click', pauseGame);
+      document.getElementById('btnResume').addEventListener('click', resumeGame);
+      document.getElementById('btnRestartFromPause').addEventListener('click', startGame);
+      document.getElementById('btnMenuFromPause').addEventListener('click', returnToMenu);
+      document.getElementById('btnMenuFromOver').addEventListener('click', returnToMenu);
+
+      document.getElementById('btnQuickTheme').addEventListener('click', cycleTheme);
+
+      const btnKeyAssist = document.getElementById('btnKeyAssist');
+      btnKeyAssist.addEventListener('click', () => {
+        keyAssistOn = !keyAssistOn;
+        btnKeyAssist.classList.toggle('active-toggle', keyAssistOn);
+        updateKeyAssist();
+      });
+
+      const btnToggleKb = document.getElementById('btnToggleKb');
+      btnToggleKb.addEventListener('click', () => {
+        kbVisible = !kbVisible;
+        btnToggleKb.classList.toggle('active-toggle', kbVisible);
+        keyboardDock.classList.toggle('kb-hidden', !kbVisible);
+        setTimeout(resizeArena, 20);
+      });
+
+      const btnSound = document.getElementById('btnSound');
+      btnSound.addEventListener('click', () => {
+        sfx.muted = !sfx.muted;
+        btnSound.classList.toggle('active-toggle', !sfx.muted);
+        document.getElementById('iconSoundOn').classList.toggle('hidden', sfx.muted);
+        document.getElementById('iconSoundOff').classList.toggle('hidden', !sfx.muted);
+      });
+
+      btnEmpKey.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerEmp(); });
+      btnClearKey.addEventListener('pointerdown', (e) => { e.preventDefault(); clearTarget(); });
+
+      // Copy Stats Button (iFrame-safe)
+      const btnCopyStats = document.getElementById('btnCopyStats');
+      btnCopyStats.addEventListener('click', () => {
+        const text = `⚡ AURA TYPE // ULTRA ⚡\nRank: ${document.getElementById('wrapRank').textContent} | Score: ${score.toLocaleString()}\nWPM: ${document.getElementById('wrapWpm').textContent} | Acc: ${document.getElementById('wrapAcc').textContent} | Max Combo: ${maxCombo}x`;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        btnCopyStats.textContent = 'COPIED ✓';
+        setTimeout(() => btnCopyStats.textContent = 'COPY STATS', 1600);
+      });
+
+      window.onload = function () {
+        resizeArena();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
