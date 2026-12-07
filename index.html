@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AURA TYPE // ULTRA</title>
+  <title>AURA TYPE // ULTRA PRO</title>
 
-  <!-- Google Fonts: Syne (Display), Space Grotesk (UI), JetBrains Mono (Words & Keys) -->
+  <!-- Google Fonts: Orbitron (Display), Space Grotesk (UI), JetBrains Mono (Words & Keys) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -87,7 +87,7 @@
       touch-action: manipulation;
     }
 
-    .font-display { font-family: 'Syne', sans-serif; }
+    .font-display { font-family: 'Orbitron', 'Space Grotesk', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
     /* 3-Zone App Shell */
@@ -201,73 +201,221 @@
     }
 
     /* =========================================================
-       4. TACTILE CYBER-RGB ON-SCREEN QWERTY KEYBOARD DOCK
+       4. TACTILE CYBER-RGB ON-SCREEN QWERTY KEYBOARD DOCK (PRO)
        ========================================================= */
     #keyboardDock {
       width: 100%;
       flex-shrink: 0;
       z-index: 20;
-      padding: clamp(4px, 1vh, 10px) clamp(4px, 1.5vw, 14px) max(clamp(6px, 1.2vh, 12px), env(safe-area-inset-bottom));
-      background: linear-gradient(180deg, rgba(6, 6, 12, 0.78) 0%, rgba(10, 11, 22, 0.96) 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      overflow: visible;
+      padding: 6px 3px max(8px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(6, 6, 12, 0.86) 0%, rgba(10, 11, 22, 0.98) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.72);
+      transition: transform 0.22s ease, opacity 0.22s ease;
     }
 
     #keyboardDock.kb-hidden {
       display: none;
     }
 
+    /* Key Size Presets (M / L / XL) - Mobile Defaults */
+    #keyboardDock[data-kb-size="M"] {
+      --key-h: clamp(42px, 6.0dvh, 52px);
+      --key-fs: clamp(16px, 4.2vw, 20px);
+    }
+    #keyboardDock[data-kb-size="L"] {
+      --key-h: clamp(48px, 7.2dvh, 60px);
+      --key-fs: clamp(18px, 4.8vw, 23px);
+    }
+    #keyboardDock[data-kb-size="XL"] {
+      --key-h: clamp(54px, 8.2dvh, 68px);
+      --key-fs: clamp(20px, 5.4vw, 26px);
+    }
+
     .kb-inner {
-      max-width: 780px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: clamp(4px, 0.75vh, 7px);
+      gap: 5px;
+      overflow: visible;
     }
 
+    /* Slim Utility Bar Above Keys */
+    .kb-util-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+      padding: 0 2px;
+    }
+
+    #btnEmpKey {
+      flex: 2.2;
+      height: 34px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(16, 18, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: clamp(10px, 2.6vw, 12px);
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    #btnEmpKey.emp-ready {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 20px var(--glow-1), inset 0 0 10px var(--glow-1);
+      color: #06060c;
+    }
+
+    #btnEmpKey:active { transform: scale(0.97); }
+
+    #empFillBar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      transition: width 0.15s ease;
+      z-index: 0;
+    }
+
+    #empKeyText {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+
+    #btnEmpKey.emp-ready #empKeyText { text-shadow: none; }
+
+    .kb-util-btn {
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: clamp(10px, 2.5vw, 12px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .kb-util-btn:active { transform: scale(0.95); }
+
+    .kb-util-btn.active-util {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 0 12px var(--glow-1);
+    }
+
+    #btnClearKey {
+      background: rgba(255, 30, 86, 0.14);
+      border-color: rgba(255, 30, 86, 0.38);
+      color: #fda4af;
+    }
+
+    #btnClearKey:hover {
+      background: rgba(255, 30, 86, 0.24);
+      border-color: #ff1e56;
+    }
+
+    /* QWERTY Rows - Mobile Full-Width & Native Staggering */
     .kb-row {
       display: flex;
       justify-content: center;
-      gap: clamp(3px, 0.7vw, 6px);
+      gap: 3px;
       width: 100%;
+      overflow: visible;
     }
+
+    .kb-row[data-row="1"] { padding: 0 4%; }
+    .kb-row[data-row="2"] { padding: 0 11%; }
 
     .kb-key {
       position: relative;
       flex: 1;
-      max-width: 68px;
-      height: clamp(34px, 5.4dvh, 48px);
-      border-radius: clamp(7px, 1.1vw, 11px);
-      background: var(--key-bg);
-      border: 1px solid var(--key-border);
-      border-bottom: 3px solid rgba(0, 0, 0, 0.65);
-      color: #f1f5f9;
+      height: var(--key-h);
+      border-radius: 9px;
+      background: linear-gradient(180deg, rgba(30, 34, 56, 0.94) 0%, rgba(18, 20, 36, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 4px solid rgba(0, 0, 0, 0.78);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: clamp(13px, 2.2vw, 17px);
+      font-weight: 800;
+      font-size: var(--key-fs);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.06s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease, color 0.1s ease;
-      overflow: hidden;
+      transition: transform 0.05s ease, background 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, color 0.08s ease;
+      overflow: visible;
     }
 
     .kb-key:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      background: rgba(34, 38, 62, 0.9);
+      border-color: rgba(255, 255, 255, 0.35);
+      background: linear-gradient(180deg, rgba(44, 50, 82, 0.96) 0%, rgba(24, 28, 48, 0.98) 100%);
     }
 
     /* Key Pressed (Mouse / Touch / Physical Sync) */
     .kb-key.pressed {
-      transform: translateY(2px) scale(0.95);
+      transform: translateY(3px) scale(0.96);
       background: var(--accent-1) !important;
       color: #06060c !important;
       border-color: #ffffff !important;
       border-bottom-width: 1px;
-      box-shadow: 0 0 18px var(--glow-1), 0 0 6px #ffffff !important;
+      box-shadow: 0 0 20px var(--glow-1), 0 0 8px #ffffff !important;
+    }
+
+    /* Native Smartphone Magnified Floating Key-Popup Preview */
+    .kb-key::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.65);
+      min-width: 52px;
+      height: 54px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: var(--accent-1);
+      color: #06060c;
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 26px var(--glow-1), 0 0 14px rgba(255, 255, 255, 0.7);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 60;
+      transition: opacity 0.06s ease, transform 0.06s ease;
+    }
+
+    .kb-key.pressed::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
     }
 
     /* Key Error Flash */
@@ -279,96 +427,54 @@
     }
 
     /* Smart Key-Assist Highlight for Next Letter */
+    @keyframes assistPulse {
+      0%, 100% { box-shadow: 0 0 12px var(--glow-1), inset 0 0 10px var(--glow-1); }
+      50% { box-shadow: 0 0 22px var(--glow-1), inset 0 0 16px var(--glow-1); }
+    }
+
     .kb-key.key-assist {
       border-color: var(--accent-1);
       color: var(--accent-1);
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 0 14px var(--glow-1), inset 0 0 10px var(--glow-1);
+      background: rgba(255, 255, 255, 0.1);
+      animation: assistPulse 0.9s ease-in-out infinite;
     }
 
-    /* Bottom Action Row */
-    .kb-action-row {
-      display: flex;
-      gap: clamp(6px, 1vw, 10px);
-      margin-top: 2px;
-    }
-
-    #btnEmpKey {
-      flex: 2.3;
-      height: clamp(34px, 5dvh, 44px);
-      border-radius: 11px;
-      position: relative;
-      overflow: hidden;
-      background: rgba(16, 18, 32, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 800;
-      font-size: clamp(11px, 1.8vw, 13px);
-      letter-spacing: 0.06em;
-      color: #e2e8f0;
-      transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    #btnEmpKey.emp-ready {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 22px var(--glow-1), inset 0 0 12px var(--glow-1);
-      color: #06060c;
-    }
-
-    #btnEmpKey:active {
-      transform: scale(0.97);
-    }
-
-    #empFillBar {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
-      transition: width 0.15s ease;
-      z-index: 0;
-    }
-
-    #empKeyText {
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-    }
-
-    #btnEmpKey.emp-ready #empKeyText {
-      text-shadow: none;
-    }
-
-    #btnClearKey {
-      flex: 1;
-      height: clamp(34px, 5dvh, 44px);
-      border-radius: 11px;
-      background: rgba(255, 30, 86, 0.12);
-      border: 1px solid rgba(255, 30, 86, 0.35);
-      color: #fda4af;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: clamp(10px, 1.7vw, 12px);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: all 0.12s ease;
-    }
-
-    #btnClearKey:hover {
-      background: rgba(255, 30, 86, 0.22);
-      border-color: #ff1e56;
-    }
-
-    #btnClearKey:active {
-      transform: scale(0.96);
+    /* PC & Tablet Mechanical-RGB Deck (min-width: 769px) */
+    @media (min-width: 769px) {
+      #keyboardDock {
+        padding: 10px 16px 14px;
+      }
+      #keyboardDock[data-kb-size="M"] {
+        --key-h: clamp(42px, 5.2vh, 52px);
+        --key-fs: 17px;
+      }
+      #keyboardDock[data-kb-size="L"] {
+        --key-h: clamp(48px, 6.4vh, 62px);
+        --key-fs: 20px;
+      }
+      #keyboardDock[data-kb-size="XL"] {
+        --key-h: clamp(56px, 7.6vh, 72px);
+        --key-fs: 23px;
+      }
+      .kb-inner {
+        width: 96%;
+        max-width: 860px;
+        gap: 8px;
+      }
+      .kb-row {
+        gap: 7px;
+      }
+      .kb-row[data-row="1"] { padding: 0 4.5%; }
+      .kb-row[data-row="2"] { padding: 0 12%; }
+      .kb-key {
+        border-radius: 12px;
+        border-bottom-width: 5px;
+      }
+      #btnEmpKey, .kb-util-btn {
+        height: 38px;
+        font-size: 12px;
+        padding: 0 12px;
+      }
     }
 
     /* Custom Scrollbar for small mobile modals */
@@ -489,20 +595,29 @@
     </main>
 
     <!-- ZONE 3: BOTTOM TACTILE CYBER-RGB ON-SCREEN QWERTY KEYBOARD DOCK -->
-    <footer id="keyboardDock">
+    <footer id="keyboardDock" data-kb-size="L">
       <div class="kb-inner">
-        <div class="kb-row" data-row="0"></div>
-        <div class="kb-row px-2 sm:px-5" data-row="1"></div>
-        <div class="kb-row px-5 sm:px-12" data-row="2"></div>
-        <div class="kb-action-row">
+        <!-- Slim Utility Bar Above Keys -->
+        <div class="kb-util-bar">
           <button id="btnEmpKey" type="button" title="Press SPACE or Tap when 100%">
             <div id="empFillBar"></div>
             <span id="empKeyText">⚡ EMP OVERDRIVE 0%</span>
           </button>
-          <button id="btnClearKey" type="button" title="Press BACKSPACE or ESC to unlock target">
-            <span>✕ CLEAR</span>
+          <button id="btnClearKey" class="kb-util-btn" type="button" title="Unlock Target (BACKSPACE / ESC)">
+            <span id="clearTargetText">✕ UNLOCK</span>
+          </button>
+          <button id="btnKbAssist" class="kb-util-btn active-util" type="button" title="Toggle Key-Assist Highlight">
+            <span>⚡ ASSIST</span>
+          </button>
+          <button id="btnKbSize" class="kb-util-btn active-util" type="button" title="Switch Keyboard Size (M / L / XL)">
+            <span id="kbSizeLabel">SIZE: L</span>
           </button>
         </div>
+
+        <!-- 3 Staggered QWERTY Rows -->
+        <div class="kb-row" data-row="0"></div>
+        <div class="kb-row" data-row="1"></div>
+        <div class="kb-row" data-row="2"></div>
       </div>
     </footer>
   </div>
@@ -521,11 +636,11 @@
       </div>
 
       <!-- Title -->
-      <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none mb-1.5 animate-title">
-        <span class="text-white">AURA TYPE</span> <span class="neon-text">// ULTRA</span>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-none mb-1.5 animate-title">
+        <span class="text-white">AURA TYPE</span> <span class="neon-text">// ULTRA PRO</span>
       </h1>
       <p class="text-slate-400 text-xs sm:text-sm mb-5">
-        Type on your physical keyboard or tap/click the Cyber-RGB dock below.
+        Oversized thumb-friendly Cyber-RGB keyboard for Mobile &amp; PC.
       </p>
 
       <!-- 6 Live Themes -->
@@ -552,18 +667,18 @@
           <div class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400 mb-1.5">Difficulty</div>
           <div id="diffGrid" class="grid grid-cols-2 gap-1.5">
             <button data-diff="chill" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Chill</button>
-            <button data-diff="standard" class="pill-btn active rounded-xl py-1.5 text-xs font-bold">Standard</button>
-            <button data-diff="turbo" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Turbo</button>
-            <button data-diff="insane" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Insane</button>
+            <button data-diff="cyber" class="pill-btn active rounded-xl py-1.5 text-xs font-bold">Cyber</button>
+            <button data-diff="overdrive" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Overdrive</button>
+            <button data-diff="godspeed" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Godspeed</button>
           </div>
         </div>
         <div>
           <div class="text-[10px] font-mono-code uppercase tracking-widest text-slate-400 mb-1.5">Word Pack</div>
           <div id="packGrid" class="grid grid-cols-2 gap-1.5">
-            <button data-pack="cyber" class="pill-btn active rounded-xl py-1.5 text-xs font-bold">Cyber &amp; Gen Z</button>
-            <button data-pack="tech" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Tech &amp; Dev</button>
-            <button data-pack="space" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Space Sci-Fi</button>
-            <button data-pack="mixed" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Mixed All</button>
+            <button data-pack="cyber" class="pill-btn active rounded-xl py-1.5 text-xs font-bold">Gen Z &amp; Net</button>
+            <button data-pack="tech" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Tech &amp; Code</button>
+            <button data-pack="space" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Cyber Sci-Fi</button>
+            <button data-pack="mixed" class="pill-btn rounded-xl py-1.5 text-xs font-bold">Classic Mix</button>
           </div>
         </div>
       </div>
@@ -666,10 +781,10 @@
       ];
 
       const DIFFICULTIES = {
-        chill:    { speed: 0.70, spawnMs: 2100, wordsBase: 8,  shields: 5 },
-        standard: { speed: 1.00, spawnMs: 1550, wordsBase: 10, shields: 4 },
-        turbo:    { speed: 1.32, spawnMs: 1180, wordsBase: 13, shields: 3 },
-        insane:   { speed: 1.65, spawnMs: 900,  wordsBase: 16, shields: 2 }
+        chill:     { speed: 0.70, spawnMs: 2100, wordsBase: 8,  shields: 5 },
+        cyber:     { speed: 1.00, spawnMs: 1550, wordsBase: 10, shields: 4 },
+        overdrive: { speed: 1.32, spawnMs: 1180, wordsBase: 13, shields: 3 },
+        godspeed:  { speed: 1.65, spawnMs: 900,  wordsBase: 16, shields: 2 }
       };
 
       const WORD_PACKS = {
@@ -840,6 +955,7 @@
           btn.type = 'button';
           btn.className = 'kb-key';
           btn.dataset.key = ch;
+          btn.dataset.label = ch.toUpperCase();
           btn.textContent = ch.toUpperCase();
 
           // Zero-latency pointerdown for both Mouse & Multi-Touch
@@ -881,10 +997,12 @@
          ------------------------------------------------------- */
       let themeIdx = 0;
       let currentMode = 'arcade';     // 'arcade' | 'blitz' | 'zen'
-      let currentDiff = 'standard';   // 'chill' | 'standard' | 'turbo' | 'insane'
+      let currentDiff = 'cyber';      // 'chill' | 'cyber' | 'overdrive' | 'godspeed'
       let currentPack = 'cyber';      // 'cyber' | 'tech' | 'space' | 'mixed'
       let keyAssistOn = true;
       let kbVisible = true;
+      const KB_SIZES = ['M', 'L', 'XL'];
+      let kbSizeIdx = 1;              // Default 'L' on Mobile & PC
       let gameState = 'menu';         // 'menu' | 'playing' | 'paused' | 'gameover'
 
       let cw = 800, ch = 500, dpr = 1;
@@ -977,6 +1095,9 @@
       }
 
       window.addEventListener('resize', resizeArena);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => resizeArena()).observe(arenaContainer);
+      }
       resizeArena();
       initStars();
 
@@ -1100,8 +1221,8 @@
          ------------------------------------------------------- */
       function spawnEnemy(forcedType = null) {
         const cfg = DIFFICULTIES[currentDiff];
-        const margin = Math.min(95, cw * 0.14);
-        const x = margin + Math.random() * Math.max(40, cw - margin * 2);
+        const margin = Math.max(68, Math.min(110, cw * 0.18));
+        const x = margin + Math.random() * Math.max(30, cw - margin * 2);
 
         // Determine Archetype
         let type = forcedType;
@@ -1888,10 +2009,25 @@
       document.getElementById('btnQuickTheme').addEventListener('click', cycleTheme);
 
       const btnKeyAssist = document.getElementById('btnKeyAssist');
-      btnKeyAssist.addEventListener('click', () => {
+      const btnKbAssist = document.getElementById('btnKbAssist');
+      function toggleKeyAssist() {
         keyAssistOn = !keyAssistOn;
         btnKeyAssist.classList.toggle('active-toggle', keyAssistOn);
+        btnKbAssist.classList.toggle('active-util', keyAssistOn);
         updateKeyAssist();
+      }
+      btnKeyAssist.addEventListener('click', toggleKeyAssist);
+      btnKbAssist.addEventListener('pointerdown', (e) => { e.preventDefault(); toggleKeyAssist(); });
+
+      const btnKbSize = document.getElementById('btnKbSize');
+      const kbSizeLabel = document.getElementById('kbSizeLabel');
+      btnKbSize.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        kbSizeIdx = (kbSizeIdx + 1) % KB_SIZES.length;
+        const nextSize = KB_SIZES[kbSizeIdx];
+        keyboardDock.setAttribute('data-kb-size', nextSize);
+        kbSizeLabel.textContent = `SIZE: ${nextSize}`;
+        setTimeout(resizeArena, 20);
       });
 
       const btnToggleKb = document.getElementById('btnToggleKb');
@@ -1916,7 +2052,7 @@
       // Copy Stats Button (iFrame-safe)
       const btnCopyStats = document.getElementById('btnCopyStats');
       btnCopyStats.addEventListener('click', () => {
-        const text = `⚡ AURA TYPE // ULTRA ⚡\nRank: ${document.getElementById('wrapRank').textContent} | Score: ${score.toLocaleString()}\nWPM: ${document.getElementById('wrapWpm').textContent} | Acc: ${document.getElementById('wrapAcc').textContent} | Max Combo: ${maxCombo}x`;
+        const text = `⚡ AURA TYPE // ULTRA PRO ⚡\nRank: ${document.getElementById('wrapRank').textContent} | Score: ${score.toLocaleString()}\nWPM: ${document.getElementById('wrapWpm').textContent} | Acc: ${document.getElementById('wrapAcc').textContent} | Max Combo: ${maxCombo}x`;
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
